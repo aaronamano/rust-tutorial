@@ -24,7 +24,7 @@ cargo run
 # Chapter 4
 ## Types of memory management
 |      | Pros  | Cons             |
-| ----------- | ----------- | ----------- |
+| ------------- | ------------- | ------------- |
 | Garbage Collection      | - error free<br>- faster write time       | - no control over memory<br>-slower and unpredictable runtime<br>- larger program size            |
 | Manual memory management   | - control over memory<br>- faster runtime<br>- smaller program size         | - error prone<br>- slower write time            |
 | Ownership model  | - control over memory<br>- error free<br>- faster runtime<br>- smaller program size   | - slower write time. learning curve (fighting with the borrow checker) |
@@ -44,3 +44,6 @@ cargo run
 ## References rules
 1. at any given time, you can have either one mutable reference or any number of immutable references
 2. references must always be valid
+
+# Chapter 5
+## Methods vs Associated Functions
