@@ -10,6 +10,7 @@ fn main() {
   let s2 = s1; // move (not shallow copy)
   */
 
+  // clone string instead of moving
   let s1 = String::from("hello");
   let s2 = s1.clone();
 
