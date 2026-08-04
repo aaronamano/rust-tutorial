@@ -47,3 +47,47 @@ cargo run
 
 # Chapter 5
 ## Methods vs Associated Functions
+
+# Chapter 7
+In Rust, the project organization system is hierarchical, allowing you to manage code complexity through **packages**, **crates**, and **modules**
+
+## **The Rust Hierarchy**
+- **Packages:** A package is created when you run `cargo new`. It is the highest level of organization and contains one or more crates. A package must have at least one crate.
+- **Crates:** A crate is a collection of Rust source code files that the compiler treats as a single unit. There are two types:
+    - **Binary Crate:** Executable programs (created by default with `main.rs`). A package can have any number of binary crates
+    - **Library Crate:** Code designed to be used by other programs (created by default with `lib.rs`). A package can have at most one library crate.
+- **Modules:** Modules allow you to organize code within a crate and control the privacy of functions, structs, and enums. You define them using the `mod` keyword.
+
+## **Key Concepts for Management**
+- **Privacy Rules:** By default, items inside a module are **private**. To make them accessible from outside their parent module, you must use the `pub` keyword
+- **Paths:** To reference code in different modules, you use paths. These can be **absolute** (starting with `crate`) or **relative** (starting with `self`, `super`, or an identifier).
+- **The `use` Keyword:** Instead of typing out long paths, the `use` keyword allows you to bring a path into your local scope, making your code cleaner and easier to read.
+- **Separating Files:** As projects grow, you can move modules into separate files. For a module named `front_of_house`, you can create a `front_of_house.rs` file or a directory with that name containing `mod.rs` (or matching filenames) to keep your code maintainable.
+
+## Privacy Rules
+- **Default Privacy**: By default, items (modules, functions, structs, etc.) are private to their parent module. This means a parent cannot see into its child modules, but child modules can see into their parent modules.
+- **The `pub` Keyword**: To make an item accessible outside its current module, you must explicitly use the pub keyword
+- **Structs and Enums**:
+  - For **structs**, even if the struct is marked pub, its fields remain private by default. You must mark specific fields as pub to make them accessible
+  - For **enums**, if you mark the enum as pub, all of its variants are automatically public, as private variants would render the enum useless
+
+## Module Structure and Paths
+- **Module Trees**: Modules are organized hierarchically, similar to a file system, with `crate` as the root module
+- **Defining Modules**: Use the mod keyword to define modules. You can define them inline using curly brackets or move them to separate files using a semicolon
+- **Path Types**: To access code, you must specify a path:
+  - **Absolute Paths**: Start from the crate root using `crate::`
+  - **Relative Paths**: Start from the current module using the module name or the super keyword to refer to the parent module
+
+## Packages and Crates
+- **Packages**: Created via `cargo new`, a package contains one or more crates.
+- **Crate Roots**:
+  - `main.rs` serves as the root for a binary crate
+  - `lib.rs` serves as the root for a library crate
+- **Package Rules**: A package must have at least one crate and can have any number of binary crates but at most one library crate
+
+## About `self`
+In Rust's module system, the `self` keyword is used to refer to the current module when constructing relative paths
+
+Key applications of `self` include:
+- **Relative Pathing in `use` statements**: Instead of always starting an absolute path from the crate root `(crate::...)`, you can use `self` to start from your current location. For example, `use self::front_of_house::hosting;` tells the compiler to look for `front_of_house` within the module where the `use` statement is currently written
+- **Nested Paths**: `self` is also useful when you need to import the parent module itself alongside its children. For instance, `use std::io::{self, Write};` brings both the io module and the Write trait into scope, using `self` to represent the io module itself
