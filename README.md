@@ -47,6 +47,18 @@ cargo run
 
 # Chapter 5
 ## Methods vs Associated Functions
+### Methods
+- Definition: Methods are functions defined within an impl block that have a parameter named self (or &self / &mut self) as their first argument.
+- Usage: They are called on an instance of the type. They are designed to act on the specific data contained within that instance.
+- Example: If you have an enum representing a Message, a method would be called like my_message.call(), where call is the method defined to use the data inside my_message.
+### Associated Functions
+- Definition: These are functions defined within an impl block that do not take self as a parameter.
+- Usage: They are associated with the type itself rather than any specific instance. They are often used as constructors (e.g., String::from()) or utility functions that don't require an object instance to perform their work.
+- Calling Syntax: You call them using the double colon :: syntax on the type name (e.g., Type::function_name()).
+
+Key Takeaway:
+- Use methods when you need to access or modify data associated with an instance of a struct or enum.
+- Use associated functions when you need a function that belongs to the type's namespace but does not operate on a specific instance.
 
 # Chapter 7
 In Rust, the project organization system is hierarchical, allowing you to manage code complexity through **packages**, **crates**, and **modules**
