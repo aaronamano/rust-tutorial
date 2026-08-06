@@ -103,3 +103,6 @@ In Rust's module system, the `self` keyword is used to refer to the current modu
 Key applications of `self` include:
 - **Relative Pathing in `use` statements**: Instead of always starting an absolute path from the crate root `(crate::...)`, you can use `self` to start from your current location. For example, `use self::front_of_house::hosting;` tells the compiler to look for `front_of_house` within the module where the `use` statement is currently written
 - **Nested Paths**: `self` is also useful when you need to import the parent module itself alongside its children. For instance, `use std::io::{self, Write};` brings both the io module and the Write trait into scope, using `self` to represent the io module itself
+
+# Chapter 8
+Bytes, scalar values, and grapheme clusters
