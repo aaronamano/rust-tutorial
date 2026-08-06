@@ -106,3 +106,15 @@ Key applications of `self` include:
 
 # Chapter 8
 Bytes, scalar values, and grapheme clusters
+
+# Chapter 9
+In *Rust*, choosing between `panic!` and `Result` depends on whether an error is **recoverable** or **unrecoverable**
+
+**Use Result for Recoverable Errors:**
+* **Default approach:** Always favor `Result` for operations that might fail, such as opening a file, parsing user input, or network communication.
+* **Error Propagation:** By returning `Result`, you allow the calling code to decide how to handle the error, making your programs more robust and graceful.
+
+**Use panic! for Unrecoverable Errors:**
+* **Exceptional circumstances:** Use `panic!` only when the program has reached a state where it cannot possibly continue (e.g., an internal invariant is violated, or a critical system component is missing).
+* **Prototyping and Testing:** It is acceptable to use `panic!` (often via `unwrap()` or `expect()`) in prototype code where speed is prioritized over error handling, in example code for brevity, or in tests where you want the test to fail immediately if an expectation isn't met.
+* **Known Success:** You may also use `panic!` shortcuts when you have absolute certainty a function call will succeed, such as parsing a hardcoded, valid IP address
